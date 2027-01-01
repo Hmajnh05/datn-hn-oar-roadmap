@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roadmap Đồ án Tốt nghiệp — Đề tài 11</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7f8;
+      --surface: #ffffff;
+      --surface-soft: #eef4f5;
+      --border: #d8e2e6;
+      --ink: #102027;
+      --muted: #4e616a;
+      --teal: #0d6e6e;
+      --teal-dark: #094d4d;
+      --teal-soft: #e2f2f2;
+      --done: #0e8a5f;
+      --done-bg: #dcfce7;
+      --prog: #b45309;
+      --prog-bg: #fef3c7;
+      --todo: #475569;
+      --todo-bg: #f1f5f9;
+      --p0: #b91c1c;
+      --p0-bg: #fee2e2;
+      --p1: #c2410c;
+      --p1-bg: #ffedd5;
+      --p2: #1d4ed8;
+      --p2-bg: #dbeafe;
+      --radius: 10px;
+      --shadow: 0 1px 3px rgba(16, 32, 39, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #0b3b3d;
+      color: #fff;
+      border-bottom: 1px solid #082a2c;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+    .topbar-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; flex-direction: column; gap: 2px; }
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .brand p {
+      margin: 0;
+      font-size: 12px;
+      color: #bde0e0;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .btn:hover { background: rgba(255,255,255,0.2); }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--teal); border-color: #169494; color: #fff; }
+    .btn-primary:hover { background: #108181; }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    .btn-outline:hover { background: var(--surface-soft); }
+    .btn-danger { border-color: rgba(248, 113, 113, 0.45); color: #fecaca; }
+
+    /* Nav Tabs */
+    .nav-wrap {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-tabs {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 12px 14px;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn.active {
+      color: var(--teal);
+      border-bottom-color: var(--teal);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 18px 20px 48px;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Cards & Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .kpi-value { font-size: 26px; font-weight: 700; margin-top: 4px; color: var(--ink); }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--teal-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Phase Progress Rows */
+    .phase-row {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .phase-row:hover { border-color: var(--teal); background: #fafdfd; }
+    .phase-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .phase-name { font-weight: 600; font-size: 13px; }
+    .phase-stats { font-size: 12px; font-weight: 700; color: var(--teal-dark); white-space: nowrap; }
+    .bar-track {
+      height: 8px;
+      background: #e6eef0;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--teal), #0e8a5f);
+      border-radius: 99px;
+      transition: width 0.25s ease;
+    }
+    .phase-blocker { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+    /* Risk Box */
+    .risk-item {
+      border-left: 4px solid var(--p0);
+      background: #fff8f8;
+      border-top: 1px solid #f3d6d6;
+      border-right: 1px solid #f3d6d6;
+      border-bottom: 1px solid #f3d6d6;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .risk-item.med {
+      border-left-color: var(--prog);
+      background: #fffcf3;
+      border-color: #f3e4bd;
+      border-left-width: 4px;
+    }
+    .risk-head { display: flex; justify-content: space-between; gap: 8px; font-weight: 700; font-size: 13px; margin-bottom: 4px; }
+    .risk-body { font-size: 12px; color: var(--ink); }
+
+    /* Critical Path Flow (Offline CSS) */
+    .flow-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      gap: 8px;
+    }
+    .flow-node {
+      flex: 1 1 170px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--teal);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+    .flow-node strong { display: block; color: var(--teal-dark); margin-bottom: 3px; }
+    .flow-arrow {
+      display: flex;
+      align-items: center;
+      color: var(--teal);
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    /* Timeline Table */
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--teal);
+      color: #fff;
+      font-weight: 600;
+      font-size: 12px;
+    }
+    .gantt-cell {
+      width: 24px;
+      text-align: center;
+      padding: 6px 2px;
+      font-size: 11px;
+    }
+    .gantt-on { background: var(--teal); color: #fff; font-weight: 700; }
+    .gantt-off { background: #f8fafc; color: #cbd5e1; }
+
+    /* Checklist Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .filter-bar input[type="text"],
+    .filter-bar select {
+      font-family: inherit;
+      font-size: 13px;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: #fff;
+      color: var(--ink);
+    }
+    .filter-bar input[type="text"] { flex: 1 1 240px; }
+
+    /* Phase Accordion */
+    .phase-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .phase-header {
+      padding: 12px 16px;
+      background: #f8fbfb;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .phase-header-title { font-weight: 700; font-size: 14px; color: var(--teal-dark); }
+    .phase-header-meta { display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 700; }
+    .task-list { padding: 6px 12px 12px; }
+    .phase-group.collapsed .task-list { display: none; }
+
+    .task-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      background: #fff;
+      transition: background 0.15s;
+    }
+    .task-item.is-done { background: #f8fcfa; border-color: #cde8da; }
+    .task-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .task-check {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--done);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .task-main { flex: 1; min-width: 0; }
+    .task-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .task-id {
+      font-weight: 700;
+      font-size: 12px;
+      color: var(--teal-dark);
+      background: var(--teal-soft);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+    .task-title { font-weight: 600; font-size: 14px; }
+    .task-item.is-done .task-title { color: #2b5946; }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+    .badge-p0 { background: var(--p0-bg); color: var(--p0); }
+    .badge-p1 { background: var(--p1-bg); color: var(--p1); }
+    .badge-p2 { background: var(--p2-bg); color: var(--p2); }
+    .badge-week { background: #eef2f6; color: #334155; }
+
+    .task-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .status-select {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .status-Done { background: var(--done-bg); color: var(--done); border-color: #9ae6b4; }
+    .status-In-Progress { background: var(--prog-bg); color: var(--prog); border-color: #fcd34d; }
+    .status-Todo { background: var(--todo-bg); color: var(--todo); }
+    .status-Skipped { background: #e2e8f0; color: #64748b; }
+
+    .task-details {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+      display: grid;
+      gap: 4px;
+    }
+    .task-details b { color: var(--ink); }
+    .note-input {
+      width: 100%;
+      margin-top: 6px;
+      font-family: inherit;
+      font-size: 12px;
+      padding: 6px 9px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fafcfd;
+    }
+
+    /* Editable Experiment Table */
+    .exp-input {
+      width: 72px;
+      font-family: inherit;
+      font-size: 12px;
+      padding: 4px 6px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      text-align: center;
+    }
+    .exp-note {
+      width: 100%;
+      min-width: 180px;
+      font-family: inherit;
+      font-size: 12px;
+      padding: 4px 6px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+    }
+
+    /* Q&A & Log */
+    .qa-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .qa-q {
+      padding: 11px 14px;
+      background: #f8fbfb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .qa-a {
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--ink);
+      background: #fff;
+    }
+    .log-form {
+      display: grid;
+      grid-template-columns: 150px 1fr 1fr auto;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .log-form input {
+      font-family: inherit;
+      font-size: 13px;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: #0f2e30;
+      color: #fff;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 99;
+    }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 980px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-2 { grid-template-columns: 1fr; }
+      .log-form { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .topbar .actions, .nav-wrap, .filter-bar, .log-form { display: none !important; }
+      .tab-panel { display: block !important; margin-bottom: 24px; }
+      .phase-group.collapsed .task-list { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>ROADMAP ĐỒ ÁN TỐT NGHIỆP — ĐỀ TÀI 11</h1>
+        <p>Phân vùng thống nhất OARs Đầu - Cổ (FMA Ontology + SALT TreeSoftmax + Marginal Loss) · Tự động lưu trên trình duyệt</p>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" onclick="exportJSON()">Lưu Backup JSON</button>
+        <button class="btn" onclick="document.getElementById('importFile').click()">Nạp JSON</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)" />
+        <button class="btn" onclick="exportCSV()">Xuất CSV</button>
+        <button class="btn" onclick="window.print()">In / Xuất PDF</button>
+        <button class="btn btn-danger" onclick="resetState()">Reset gốc</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-wrap">
+    <div class="nav-tabs">
+      <button class="tab-btn active" data-tab="dashboard" onclick="switchTab('dashboard', this)">Tổng quan</button>
+      <button class="tab-btn" data-tab="checklist" onclick="switchTab('checklist', this)">Checklist 7 Phases (42 việc)</button>
+      <button class="tab-btn" data-tab="gvhd" onclick="switchTab('gvhd', this)">Góp ý GVHD &amp; Leader</button>
+      <button class="tab-btn" data-tab="experiments" onclick="switchTab('experiments', this)">Ma trận Thực nghiệm</button>
+      <button class="tab-btn" data-tab="defense" onclick="switchTab('defense', this)">Phản biện &amp; Nhật ký</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: DASHBOARD -->
+    <section id="tab-dashboard" class="tab-panel active">
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title">
+            <span>Tiến độ 7 Giai đoạn (Nhấn vào Phase để mở Checklist)</span>
+            <span id="overallBadge" style="font-size:12px"></span>
+          </h2>
+          <div id="phaseProgressList"></div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title"><span>Cảnh báo Hạ tầng &amp; Rủi ro Cần xử lý</span></h2>
+          <div id="riskList"></div>
+          <div style="font-size:12px;color:var(--muted);margin-top:8px;">
+            <b>Thư mục gốc:</b> <span id="workspacePath"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title"><span>Luồng Thực thi Trọng tâm (Critical Path)</span></h2>
+        <div class="flow-wrap">
+          <div class="flow-node"><strong>1. Chốt QA &amp; Rigid</strong>1.6 Rigid 6-DOF segrap_0056 &amp; chốt 1 Excel QA (v4)</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node"><strong>2. SALT Tree v2</strong>2.3–2.6 Tách TympanicCavity (77 nút), bảng Cha→Con, bỏ Method A</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node"><strong>3. GPU &amp; FOV CE-CT</strong>3.1–3.4 Server >=16GB VRAM, repo ASCII, thống nhất FOV + y=255</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node"><strong>4. Model &amp; 4 Unit Tests</strong>4.1–4.4 DynUNet + SALT Leaf-to-Root + Small-OAR Sampler</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node"><strong>5. Ablation &amp; Eval</strong>5.1–5.9 Exp 0..5 (gồm Multi-Sigmoid), Wilcoxon, lỗi giải phẫu</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node"><strong>6. Luận văn &amp; Bảo vệ</strong>6.1–6.6 Viết Chương 1–5, đóng gói code, Slide &amp; Q&amp;A</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title"><span>Kế hoạch Thời gian 12 Tuần</span></h2>
+        <div style="overflow-x:auto">
+          <table id="timelineTable"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CHECKLIST -->
+    <section id="tab-checklist" class="tab-panel">
+      <div class="filter-bar">
+        <input type="text" id="searchInput" placeholder="Tìm nhanh theo từ khóa, tên file, mã việc (vd: segrap_0056, SALT, Multi-Sigmoid)..." oninput="renderChecklist()" />
+        <select id="phaseFilter" onchange="renderChecklist()">
+          <option value="ALL">Tất cả Phases</option>
+        </select>
+        <select id="priorityFilter" onchange="renderChecklist()">
+          <option value="ALL">Tất cả Priority</option>
+          <option value="P0-Bắt buộc">P0-Bắt buộc</option>
+          <option value="P1-Quan trọng">P1-Quan trọng</option>
+          <option value="P2-Backup/Bonus">P2-Backup/Bonus</option>
+        </select>
+        <select id="statusFilter" onchange="renderChecklist()">
+          <option value="ALL">Tất cả Trạng thái</option>
+          <option value="Todo">Todo</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Done">Done</option>
+          <option value="Skipped">Skipped</option>
+        </select>
+        <button class="btn btn-outline" onclick="toggleAllPhases(false)">Mở hết</button>
+        <button class="btn btn-outline" onclick="toggleAllPhases(true)">Thu gọn</button>
+      </div>
+      <div id="checklistContainer"></div>
+    </section>
+
+    <!-- TAB 3: GVHD & LEADER -->
+    <section id="tab-gvhd" class="tab-panel">
+      <div class="card">
+        <h2 class="card-title"><span>7 Ghi chú Đỏ Bắt buộc từ GVHD (trong Đề cương)</span></h2>
+        <div style="overflow-x:auto"><table id="gvhdTable"></table></div>
+      </div>
+      <div class="card">
+        <h2 class="card-title"><span>12 Góp ý Phản biện từ Leader (Gop y tu LEADER.docx)</span></h2>
+        <div style="overflow-x:auto"><table id="leaderTable"></table></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: EXPERIMENTS -->
+    <section id="tab-experiments" class="tab-panel">
+      <div class="card">
+        <h2 class="card-title"><span>Bảng Ma trận Thực nghiệm &amp; Ablation Study (Nhập điểm trực tiếp — tự động lưu)</span></h2>
+        <p style="margin:0 0 12px;font-size:12.5px;color:var(--muted);">
+          Nguyên tắc: Chạy cùng Split Patient ID, cùng tiền xử lý CE-CT FOV, chấm trên <b>GT gốc chưa sửa đổi</b> (tách riêng SegRap 45 OARs &amp; HaN-Seg 30 OARs; báo cáo song song Clean-QA Val &amp; Raw Full-Set Val).
+        </p>
+        <div style="overflow-x:auto"><table id="expTable"></table></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: DEFENSE & LOG -->
+    <section id="tab-defense" class="tab-panel">
+      <div class="card">
+        <h2 class="card-title"><span>8 Câu hỏi Phản biện Hội đồng Trọng tâm</span></h2>
+        <div id="qaContainer"></div>
+      </div>
+      <div class="card">
+        <h2 class="card-title"><span>Nhật ký Cập nhật Tiến độ</span></h2>
+        <div class="log-form">
+          <input type="text" id="logDate" placeholder="Ngày (VD: 2027-01-05)" />
+          <input type="text" id="logContent" placeholder="Nội dung công việc đã làm..." />
+          <input type="text" id="logResult" placeholder="Kết quả / Ghi chú..." />
+          <button class="btn btn-primary" onclick="addLogEntry()">+ Thêm nhật ký</button>
+        </div>
+        <div style="overflow-x:auto"><table id="logTable"></table></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast">Đã lưu tiến độ!</div>
+
+  <script>
+    const INITIAL_DATA = {"meta": {"title": "ROADMAP ĐỒ ÁN TỐT NGHIỆP — ĐỀ TÀI 11", "subtitle": "Phân vùng thống nhất cơ quan nguy cấp vùng Đầu - Cổ từ các bộ dữ liệu có hệ nhãn không đồng nhất (FMA Ontology + SALT TreeSoftmax + Marginal Loss)", "workspace": "D:\\STUDY!!!\\LAB\\ĐATN\\Reference\\Deep Learning\\Đề tài 11", "updated_at": "2027-01-01", "author": "Nguyễn Huy Mạnh"}, "phases": [{"id": "Phase 0", "short": "Phase 0: Tài liệu & Đề cương", "name": "Phase 0: Tổng quan Tài liệu, Cơ sở Lý thuyết & Chốt Đề cương", "blocker": "Cập nhật Đề cương theo 7 ghi chú đỏ GVHD & lập Related Work Matrix"}, {"id": "Phase 1", "short": "Phase 1: QA Audit & Chia tập", "name": "Phase 1: Khảo sát, QA Audit Dữ liệu & Chiến lược Chia tập", "blocker": "Rigid Register 6-DOF cho segrap_0056 & chốt 1 file Excel QA chuẩn"}, {"id": "Phase 2", "short": "Phase 2: FMA & SALT Tree v2", "name": "Phase 2: Chuẩn hóa FMA Ontology & Chốt Cây nhãn SALT v2", "blocker": "Nâng cấp build_salt_label_tree.py lên v2 (tách TympanicCavity, bỏ Method A)"}, {"id": "Phase 3", "short": "Phase 3: GPU & Tiền xử lý FOV", "name": "Phase 3: Hạ tầng GPU & Pipeline Tiền xử lý 3D Thống nhất", "blocker": "Cấp quyền Lab/Cloud GPU (>=16-24 GB VRAM) & dựng repo 100% ASCII"}, {"id": "Phase 4", "short": "Phase 4: Model, Loss & Unit Test", "name": "Phase 4: Xây dựng Mô hình 3D, Hàm Loss & Unit Tests Toán học", "blocker": "Hoàn thành Phase 3 & chốt SALT Tree v2 + dataset_metadata.json"}, {"id": "Phase 5", "short": "Phase 5: Thực nghiệm & Ablation", "name": "Phase 5: Thực nghiệm, Ablation Study & Đánh giá Toàn diện", "blocker": "Pass 4 Unit Tests & 2-Case Overfit Smoke Test"}, {"id": "Phase 6", "short": "Phase 6: Luận văn & Bảo vệ", "name": "Phase 6: Viết Báo cáo Đồ án Tốt nghiệp, Đóng gói Code & Bảo vệ", "blocker": "Chốt bảng số liệu thực nghiệm & biểu đồ thống kê Phase 5"}], "tasks": [{"id": "0.1", "phase": "Phase 0", "priority": "P0-Bắt buộc", "status": "Done", "title": "Tổng hợp & phân loại 4 nhóm tài liệu nền tảng + FMA Ontology", "details": "Đọc & phân loại 4 nhóm paper (SALT + repo SALT-main, Shi et al. 2021 Marginal & Exclusion Loss, DoDNet, COSST, SegRap2023, HaN-Seg) và tài liệu FMA.", "evidence": "Loss function\\Reference\\Group 1..4; Oncology\\TakeNote\\Các mối quan hệ FMA*.docx", "dod": "Nắm rõ cơ chế TreeSoftmax, Marginal Loss, Exclusion Loss và phân biệt được phương pháp đề xuất với các baseline.", "week": "Đã xong", "note": ""}, {"id": "0.2", "phase": "Phase 0", "priority": "P0-Bắt buộc", "status": "Done", "title": "Hoàn thiện chuỗi báo cáo tiến độ tuần & tiếp thu 12 góp ý của Leader", "details": "Hoàn thành 8 báo cáo tuần (15-10 đến 17-12) và tổng hợp toàn bộ 12 comments phản biện từ Leader.", "evidence": "Báo cáo\\15-10 .. 17-12 - Nguyễn Huy Mạnh.docx; Reference\\Gop y tu LEADER.docx", "dod": "Đã rà soát và ghi nhận toàn bộ 12 comments phản biện từ Leader.", "week": "Đã xong", "note": ""}, {"id": "0.3", "phase": "Phase 0", "priority": "P0-Bắt buộc", "status": "Done", "title": "Hoàn thiện bản thảo Đề cương đồ án tốt nghiệp", "details": "Viết đầy đủ 5 mục: Đặt vấn đề, Dữ liệu, Phương pháp đề xuất, Kế hoạch thực nghiệm, Tài liệu tham khảo (đã được GVHD chấm kèm ghi chú đỏ).", "evidence": "Reference\\Final Reference\\DanY- Phân vùng OARs Đầu Cổ từ các bộ dữ liệu không đống nhất.docx", "dod": "Có đủ 5 mục đề cương chuẩn, ghi nhận đầy đủ nhận xét đỏ của GVHD.", "week": "Đã xong", "note": ""}, {"id": "0.4", "phase": "Phase 0", "priority": "P0-Bắt buộc", "status": "Todo", "title": "Cập nhật Đề cương chính thức theo đủ 7 ghi chú đỏ của GVHD", "details": "Sửa số liệu từ QA (161 ca hợp lệ, Full CE-CT, hiệu chuẩn chung 1 FOV), làm rõ Merged Background, Loss Leaf-to-Root tránh phạt trùng, thêm Multi-Sigmoid vào Ablation, đánh dấu Single-Dataset Baseline là BACKUP, cập nhật bộ chỉ số vi phạm giải phẫu.", "evidence": "Reference\\Final Reference\\DanY- Phân vùng OARs Đầu Cổ từ các bộ dữ liệu không đống nhất.docx", "dod": "Bản .docx/.pdf đề cương cập nhật không còn mâu thuẫn với QA audit & được GVHD thông qua.", "week": "Tuần 1", "note": ""}, {"id": "0.5", "phase": "Phase 0", "priority": "P1-Quan trọng", "status": "Todo", "title": "Lập bảng Related Work Matrix khẳng định Novelty (Leader Comment 1)", "details": "So sánh đối chiếu: (1) SegRap2023 Top Methods, (2) Shi et al. 2021, (3) DoDNet/COSST, (4) SALT 2025, (5) Đề xuất ĐATN (dùng FMA Ontology nội tại điều khiển đồng thời cây SALT + Reachability Marginal Loss).", "evidence": "Reference\\Gop y tu LEADER.docx (Comment 1)", "dod": "Bảng hoàn chỉnh dùng trực tiếp cho Chương 2 luận văn và Slide bảo vệ.", "week": "Tuần 1", "note": ""}, {"id": "1.1", "phase": "Phase 1", "priority": "P0-Bắt buộc", "status": "Done", "title": "Tải & kiểm kê toàn bộ dữ liệu gốc SegRap2023 và HaN-Seg", "details": "HaN-Seg set_1 (42 ca, 30 OARs/ca), SegRap2023 Train (120 ca, 45 OARs/ca), SegRap2023 Test/Val ẩn nhãn (20 ca + readme.txt.txt).", "evidence": "Data\\Main data\\HaN-Seg\\set_1; SegRap2023_Training_Set_120cases; SegRap2023_Test_Set_20cases", "dod": "Đủ 162 ca có nhãn để thiết lập thí nghiệm và 20 ca test ẩn tham khảo định tính.", "week": "Đã xong", "note": ""}, {"id": "1.2", "phase": "Phase 1", "priority": "P0-Bắt buộc", "status": "Done", "title": "Phân tích hình học, BBox, Z-FOV, slice thickness & Protocol Shift", "details": "Chứng minh Esophagus_S ⊂ Esophagus (18mm vs 121.5mm), SpinalCord lệch Z-span (156mm vs 213mm) & diện tích XY (2.02x), OpticChiasm (342 vs 1175 mm³), Z-FOV 404mm vs 378mm.", "evidence": "Data\\audit_oar_full.py; Data\\analyze_volume_discrepancy.py; Data\\bbox_comparison_summary.csv; OAR_Comparison_SegRap_vs_HaNSeg.xlsx", "dod": "Có số liệu thống kê hình học & thể tích làm căn cứ thiết kế cây nhãn & FOV.", "week": "Đã xong", "note": ""}, {"id": "1.3", "phase": "Phase 1", "priority": "P0-Bắt buộc", "status": "Done", "title": "QA Audit toàn diện 162 ca / 6,659 mask & Phân tích 112 cặp chồng lấn", "details": "Phân loại: 1 CRITICAL_EXCLUDE (case_19), 1 CRITICAL_ALIGN_OR_MASK (segrap_0056 lệch 12.93mm), 6 ISSUE_LOCAL_MASK_LOSS, 7 MINOR_NOTE_KEEP (gồm segrap_0110 1024x1024x98), 147 OK_CLEAN; phân tích 112 cặp overlap SegRap2023 (5 nhóm) & 0 cặp HaN-Seg; phân tầng 15 OAR HIGH_RISK.", "evidence": "Data\\QA_ROI_Audit\\audit_full_for_leader_review.py; Data\\QA_ROI_Audit\\leader_audit\\*.csv; Full Case Checked Dataset_Audited_Full_v4.xlsx", "dod": "Có báo cáo QA 7 sheet và quyết định xử lý từng ca/cặp chồng lấn.", "week": "Đã xong", "note": ""}, {"id": "1.4", "phase": "Phase 1", "priority": "P0-Bắt buộc", "status": "Done", "title": "Chốt Modality đầu vào chung là Full CE-CT", "details": "HaN-Seg dùng *_IMG_CT.nrrd (CE-CT), SegRap2023 dùng image_contrast.nii.gz (CE-CT). 22 ca WARNING còn lại đo Rigid 6-DOF chỉ lệch 0.24-0.84mm nên không cần register.", "evidence": "SESSION_HANDOFF_SUMMARY.md (Mục 1 & 6)", "dod": "Cô lập bài toán bất đồng bộ hệ nhãn trên 1 phương thức ảnh CT có cản quang duy nhất.", "week": "Đã xong", "note": ""}, {"id": "1.5", "phase": "Phase 1", "priority": "P0-Bắt buộc", "status": "Done", "title": "Thiết kế chia tập Stratified 5-Fold Cross-Validation theo Patient ID", "details": "Loại case_19; chia 161 ca hợp lệ (seed=42) theo (Dataset, Trạng thái lỗi): Fold 0 = 33 ca (9 HS + 24 SR), Fold 1..4 = 32 ca/fold (8 HS + 24 SR).", "evidence": "Data\\QA_ROI_Audit\\leader_audit\\stratified_5fold_cv.csv", "dod": "Không rò rỉ patient ID, phân bổ đều ca lỗi cục bộ qua 5 folds.", "week": "Đã xong", "note": ""}, {"id": "1.6", "phase": "Phase 1", "priority": "P0-Bắt buộc", "status": "Todo", "title": "Thực hiện Rigid Registration 6-DOF chính thức cho segrap_0056", "details": "Viết script căn chỉnh image_contrast.nii.gz -> image.nii.gz cho riêng segrap_0056 bằng SimpleITK (qua đường dẫn ASCII tạm), xuất file CE-CT đã register, kiểm tra Dice xương >0.83 & lưu ảnh overlay 3 mặt phẳng trước-sau.", "evidence": "Data\\Main data\\SegRap2023_Training_Set_120cases\\segrap_0056", "dod": "File segrap_0056 CE-CT đã register sẵn sàng đưa vào tiền xử lý & có hình minh họa cho Chương 3.", "week": "Tuần 1", "note": ""}, {"id": "1.7", "phase": "Phase 1", "priority": "P0-Bắt buộc", "status": "Todo", "title": "Chốt 1 file Excel QA chuẩn duy nhất & Chốt lịch chạy CV với GVHD", "details": "Đóng Excel đang mở, đồng bộ Full Case Checked Dataset_Audited_Full_v4.xlsx thành Full Case Checked Dataset_Audited_Full.xlsx. Xác nhận với GVHD chiến lược CV: dùng Fold_0 cho Ablation Matrix, sau đó chạy full 5-Fold CV cho Proposed & Baseline chính.", "evidence": "Data\\Main data\\Full Case Checked Dataset_Audited_Full_v4.xlsx; rebuild_audited_excel_from_csv.py", "dod": "Có 1 file Excel QA nguồn chân lý duy nhất và chốt kế hoạch CV.", "week": "Tuần 1", "note": ""}, {"id": "2.1", "phase": "Phase 2", "priority": "P0-Bắt buộc", "status": "Done", "title": "Xây dựng bảng ánh xạ chuẩn hóa danh pháp theo FMA", "details": "Chuẩn hóa 59 thực thể FMA (16 dùng chung ở cả 2 bộ, 14 chỉ HaN-Seg, 29 chỉ SegRap2023) và 22 nhóm quan hệ phân cấp FMA.", "evidence": "Data\\ONCOLOGY MAPPING\\FMA_Mapping_Clean.csv; FMA_Hierarchy_Relations.csv", "dod": "Mọi nhãn gốc của 2 bộ dữ liệu đều có mã FMA và định nghĩa tương ứng.", "week": "Đã xong", "note": ""}, {"id": "2.2", "phase": "Phase 2", "priority": "P0-Bắt buộc", "status": "Done", "title": "Xây dựng SALT Label Tree v1 & Ma trận khả đạt ban đầu", "details": "Tạo cây SALT 79 nút (node_id 0..78), ma trận salt_matrices.npz, JSON cấu trúc cây và sơ đồ trực quan PNG.", "evidence": "Data\\ONCOLOGY MAPPING\\SALT_Label_Tree\\build_salt_label_tree.py; hn_salt_label_tree_nodes.csv; salt_matrices.npz", "dod": "Có bộ cây nhãn SALT v1 làm nền để hiệu chỉnh theo kết quả QA.", "week": "Đã xong", "note": ""}, {"id": "2.3", "phase": "Phase 2", "priority": "P0-Bắt buộc", "status": "Todo", "title": "Nâng cấp build_salt_label_tree.py lên SALT Tree v2 (77 nút, bỏ Method A)", "details": "Tách TympanicCavity_L/R khỏi MiddleEar_L/R thành siblings (do chỉ lồng 41.8-50.9%, min 14.8%); bỏ 2 nút dư MiddleEar_L/R_Other (79 -> 77 nút); xóa bỏ thuật ngữ cũ 'Method A' & phép nới GT cha OR trong code & README, thay bằng chuẩn SALT Specificity Overwrite + Ignore y=255; tái sinh CSV/JSON/NPZ/PNG.", "evidence": "Data\\ONCOLOGY MAPPING\\SALT_Label_Tree\\build_salt_label_tree.py; README_Huong_Dan_Xu_Ly_Data_SALT_FMA.docx", "dod": "Script chạy sạch, sinh cây v2 77 nút nhất quán 100% giữa JSON/CSV/NPZ/PNG.", "week": "Tuần 2", "note": ""}, {"id": "2.4", "phase": "Phase 2", "priority": "P0-Bắt buộc", "status": "Todo", "title": "Lập Bảng Tổng hợp toàn bộ OAR 2 bộ dữ liệu (Cha trước - Con sau)", "details": "Xuất bảng Markdown/Excel/LaTeX từ cây v2 liệt kê đủ 100% OAR của HaN-Seg (30) & SegRap2023 (45) + nút cha/nhóm/Other, sắp xếp cặp Cha đứng ngay trước các Con, kèm FMA ID, định nghĩa giải phẫu, sự hiện diện & quy tắc xử lý giao nhau.", "evidence": "Ghi chú đỏ trang 2 GVHD; Leader Comment 0", "dod": "Bảng truy nguyên được 100% từng nhãn gốc và giải quyết nhập nhằng tên gọi.", "week": "Tuần 2", "note": ""}, {"id": "2.5", "phase": "Phase 2", "priority": "P0-Bắt buộc", "status": "Todo", "title": "Xây dựng Pairwise Relation Matrix & L-R Symmetry Swap Table", "details": "Từ overlap_summary_policy.csv & cây v2, xuất oar_relations_v2.json phân loại 4 quan hệ: HIERARCHY_PARENT_CHILD, PROTOCOL_CONTAINMENT_SIBLING, SYSTEMATIC_OVERLAP_IGNORE (y=255), MUTUALLY_EXCLUSIVE (Exclusion Set E_n); tạo bảng hoán đổi 19 cặp L<->R + *_Other cho 3D Flip.", "evidence": "Data\\QA_ROI_Audit\\leader_audit\\overlap_summary_policy.csv", "dod": "File config oar_relations_v2.json sẵn sàng nạp trực tiếp vào pipeline tiền xử lý & loss.", "week": "Tuần 2", "note": ""}, {"id": "2.6", "phase": "Phase 2", "priority": "P0-Bắt buộc", "status": "Todo", "title": "Viết Script kiểm định tự động Cây v2 & Luật Loss Leaf-to-Root", "details": "Verify tự động: (a) mỗi nút trừ CT_Scan có đúng 1 cha (không 1 con 2 cha), (b) lá phủ kín phân hoạch, (c) đường đi tổng hợp xác suất từ nút lá được giám sát lên ROOT không bao giờ cộng trùng 1 nút lá 2 lần.", "evidence": "Ghi chú đỏ trang 2 & 3 GVHD", "dod": "Script pass 100% assertion trước khi bước sang Phase 3.", "week": "Tuần 2", "note": ""}, {"id": "3.1", "phase": "Phase 3", "priority": "P0-Bắt buộc", "status": "Todo", "title": "Thiết lập Môi trường GPU Training (>=16-24GB VRAM) & Repo 100% ASCII", "details": "Thuê/kết nối GPU Server; dựng repo chuẩn ASCII (hn_oar_salt/) gồm configs/, src/, scripts/, tests/; cài torch, monai, nnunetv2/DynUNet, SimpleITK, nibabel, pynrrd, medpy/surface-distance, wandb/tensorboard; đồng bộ 161 ca CE-CT (đã kèm segrap_0056 Rigid).", "evidence": "Cảnh báo máy local MX330 2GB & lỗi đường dẫn Unicode Windows", "dod": "torch.cuda.is_available() == True trên GPU >=16GB, không còn lỗi path Unicode.", "week": "Tuần 3", "note": ""}, {"id": "3.2", "phase": "Phase 3", "priority": "P0-Bắt buộc", "status": "Todo", "title": "Pipeline Hiệu chuẩn Chung 1 Cấu hình FOV & Không gian cho CE-CT", "details": "Đồng bộ RAS orientation cho .nrrd & .nii.gz; chốt 1 Target Voxel Spacing (VD [1.0,1.0,2.5] hoặc [0.8,0.8,2.5] mm) kiểm tra không mất 15 OAR <200mm³; xử lý segrap_0110 (1024x1024x98); Body/Foreground Head-Neck FOV crop; HU Clipping + Z-score toàn tập CE-CT.", "evidence": "Ghi chú đỏ trang 1 GVHD: 'Khác FOV, ceCT là trung tâm, hiệu chuẩn chung 1 cấu hình FOV'", "dod": "161 ca CE-CT lưu tối ưu I/O (.npy/.npz), không có mask OAR nào bị rỗng (0 voxel) sau resample.", "week": "Tuần 3", "note": ""}, {"id": "3.3", "phase": "Phase 3", "priority": "P0-Bắt buộc", "status": "Todo", "title": "Pipeline Sinh Nhãn Thống nhất (Unified Label Map y=255 & Metadata)", "details": "Áp dụng SALT Specificity Overwrite + gắn y=255 tại voxel giao tranh chấp theo oar_relations_v2.json; bật class_mask=0 cho case_06, case_20 (Lacrimal), segrap_0049 (Submandibular_R), segrap_0102 (Glottis); gắn y=255 cấp lát cho segrap_0008 & segrap_0101; xuất dataset_metadata.json & target đa nhãn cho Multi-Sigmoid.", "evidence": "SESSION_HANDOFF_SUMMARY.md (Mục 3, 4, 6)", "dod": "161 ca có Unified Label Map + dataset_metadata.json minh bạch tỷ lệ y=255 từng ca.", "week": "Tuần 3", "note": ""}, {"id": "3.4", "phase": "Phase 3", "priority": "P0-Bắt buộc", "status": "Todo", "title": "Visual Sanity Check Sau Tiền xử lý (>=10 ca đại diện trên 3 mặt phẳng)", "details": "Xuất PNG overlay Axial/Coronal/Sagittal sau resample & fusion cho tối thiểu 10 ca: clean HS, clean SR, segrap_0056, segrap_0110, 4 ca ISSUE_LOCAL_MASK_LOSS, và zoom vùng Larynx ∩ PharynxConst để kiểm tra vùng y=255 & *_Other.", "evidence": "Script kiểm tra trực quan tiền xử lý", "dod": "100% overlay khớp giải phẫu, không lật trục, vùng y=255 nằm đúng biên giao.", "week": "Tuần 3", "note": ""}, {"id": "4.1", "phase": "Phase 4", "priority": "P0-Bắt buộc", "status": "Todo", "title": "Cài đặt Backbone 3D nnU-Net / MONAI DynUNet", "details": "Cấu hình 3D Encoder-Decoder (InstanceNorm, LeakyReLU, deep supervision, patch size 128x128x64 hoặc 128x128x96, batch size 2, SGD/AdamW, PolyLR/CosineLR, AMP fp16/bf16, Sliding Window Inference overlap 0.5 + Gaussian weighting).", "evidence": "src/models/dynunet_3d.py", "dod": "Forward pass 1 batch trên GPU chạy mượt, đo được VRAM peak & tốc độ/epoch.", "week": "Tuần 4", "note": ""}, {"id": "4.2", "phase": "Phase 4", "priority": "P0-Bắt buộc", "status": "Todo", "title": "Cài đặt 4+1 Output Heads & Loss Modules (Proposed Leaf-to-Root SALT)", "details": "(A) Flat Softmax + CE/Dice; (B) Multi-Sigmoid + Masked BCE/Dice (GVHD); (C) Flat Softmax + Marginal Loss (ngang hàng & +FMA); (D) Proposed SALT TreeSoftmax + Reachability + Marginal Loss (Leaf-to-Root: tính từ nút sâu nhất có nhãn lên ROOT, mỗi voxel chỉ phạt đúng 1 lần); (E) [P1] Safe Exclusion Loss.", "evidence": "src/losses/*.py; Ghi chú đỏ trang 2-3 GVHD; SALT-main", "dod": "Code sạch có docstring/type hint, hỗ trợ deep supervision và valid_mask = (y != 255).", "week": "Tuần 4", "note": ""}, {"id": "4.3", "phase": "Phase 4", "priority": "P0-Bắt buộc", "status": "Todo", "title": "Cài đặt Balanced Sampler, Small-OAR Patch Sampler & L-R Flip Swap", "details": "Oversample HaN-Seg ~2.9x; RandCropByLabelClassesd ưu tiên 15 OAR HIGH_RISK (Arytenoid, Lacrimal, Cochlea, IAC, ETbone, VestibulSemi, Lens, Pituitary, OpticChiasm); Augmentation 3D + L-R Flip kèm hoán đổi 19 cặp nhãn đối xứng (KHÔNG ép thể tích bằng nhau).", "evidence": "Ghi chú đỏ trang 3 GVHD; Leader Comment 10 & 11", "dod": "Tỷ lệ patch chứa OAR nhỏ tăng rõ rệt so với random crop thuần túy.", "week": "Tuần 4", "note": ""}, {"id": "4.4", "phase": "Phase 4", "priority": "P0-Bắt buộc", "status": "Todo", "title": "Chạy 4 Unit Tests Toán học & 2-Case Overfit Smoke Test", "details": "Test 1 (TreeSoftmax Invariant): P(con)<=P(cha) & sum P(con)=P(cha) sai số <1e-6; Test 2 (Zero Grad Leakage): grad=0 tại class_mask=0 & y=255; Test 3 (No Double Penalty): kiểm tra giải tích Leaf-to-Root trên tensor 3x3x3; Test 4 (2-Case Overfit): 1 HS + 1 SR đạt Train Dice >0.90.", "evidence": "Leader Comment 6 & 8; tests/test_salt_marginal.py", "dod": "4/4 pytest PASSED 100% và lưu log làm bằng chứng kỹ thuật.", "week": "Tuần 4", "note": ""}, {"id": "5.1", "phase": "Phase 5", "priority": "P0-Bắt buộc", "status": "Todo", "title": "Xây dựng Evaluation & Anatomical Consistency Suite", "details": "Chấm trên GT gốc tách riêng SegRap (45 OAR) & HaN-Seg (30 OAR), song song Clean-QA Val & Raw Full-Set Val. Đo DSC, NSD, HD95 + 3 chỉ số GVHD: phân bố % voxel/lớp, tỷ lệ voxel chồng chập bất hợp lệ, tỷ lệ vi phạm Cha-Con & số cơ quan sai quan hệ giải phẫu.", "evidence": "Ghi chú đỏ trang 3 GVHD; Leader Comment 7", "dod": "Script xuất CSV tự động per-case & per-organ cho mọi thí nghiệm.", "week": "Tuần 5", "note": ""}, {"id": "5.2", "phase": "Phase 5", "priority": "P0-Bắt buộc", "status": "Todo", "title": "Chạy Exp 0 — Naive Baseline (Flat Softmax + CE/Dice chuẩn)", "details": "Huấn luyện gộp trực tiếp 2 bộ dữ liệu bằng Softmax phẳng & CE/Dice chuẩn trên cùng split/preprocessing để định lượng mức độ xung đột nhãn.", "evidence": "Experiment Matrix Exp 0", "dod": "Hoàn thành train & eval trên Fold_0 (và 5-Fold nếu cần), lưu checkpoint + CSV điểm.", "week": "Tuần 5", "note": ""}, {"id": "5.3", "phase": "Phase 5", "priority": "P0-Bắt buộc", "status": "Todo", "title": "Chạy Exp 1 — Multi-Sigmoid Baseline (Masked BCE/Dice — GVHD)", "details": "Huấn luyện đầu ra Multi-Sigmoid độc lập với Masked BCE/Dice; đo trực tiếp tỷ lệ voxel chồng chập bất hợp lệ và số cơ quan vi phạm Cha-Con để so sánh với SALT.", "evidence": "Ghi chú đỏ trang 3 GVHD: 'Làm MultiSigmoid và so sánh'", "dod": "Hoàn thành train & eval, có bảng so sánh vi phạm giải phẫu với Proposed.", "week": "Tuần 5", "note": ""}, {"id": "5.4", "phase": "Phase 5", "priority": "P0-Bắt buộc", "status": "Todo", "title": "Chạy Exp 2 — Ablation 1 (Flat Softmax + Marginal Loss nền ngang hàng)", "details": "Cô lập đóng góp của Merged Background trong việc xử lý khuyết nhãn ngang hàng (chưa dùng quan hệ Cha-Con của FMA Ontology).", "evidence": "Ablation Step 1 trong Đề cương & Leader Comment 9", "dod": "Hoàn thành train & eval, chứng minh cải thiện so với Exp 0 trên nhóm OAR đơn tập.", "week": "Tuần 6", "note": ""}, {"id": "5.5", "phase": "Phase 5", "priority": "P0-Bắt buộc", "status": "Todo", "title": "Chạy Exp 3 — Ablation 2 (Exp 2 + FMA Ontology Cha-Con)", "details": "Bổ sung quan hệ Cha-Con từ FMA vào mục tiêu biên hóa trên không gian phẳng (chứng minh đóng góp của Ontology vượt trên Masked/Marginal Loss nền).", "evidence": "Ablation Step 2 trong Đề cương & Leader Comment 1", "dod": "Hoàn thành train & eval, phân tích cải thiện trên Eye/Mandible/Larynx/Esophagus/PharynxConst.", "week": "Tuần 6", "note": ""}, {"id": "5.6", "phase": "Phase 5", "priority": "P0-Bắt buộc", "status": "Todo", "title": "Chạy Exp 4 — Ablation 3 (Proposed: SALT TreeSoftmax + Marginal Leaf-to-Root)", "details": "Mô hình đề xuất cốt lõi; kiểm chứng 0% vi phạm phân cấp Cha-Con & cải thiện DSC/NSD/HD95. Chạy Fold_0 và mở rộng 5-Fold CV (+ nhánh phụ Exp 4b: Safe Exclusion Loss nếu cần).", "evidence": "Ablation Step 3 trong Đề cương", "dod": "Hoàn thành train & eval, đạt 0% vi phạm phân cấp toán học.", "week": "Tuần 7", "note": ""}, {"id": "5.7", "phase": "Phase 5", "priority": "P0-Bắt buộc", "status": "Todo", "title": "Chạy Exp 5 — Ablation 4 (Exp 4 + Small-OAR Aug & L-R Flip Swap)", "details": "Thử nghiệm bổ sung L-R Flip kèm hoán đổi nhãn đối xứng và Small-OAR oversampling/aug; lập bảng đối chiếu riêng trên nhóm 15 OAR nhỏ HIGH_RISK.", "evidence": "Ghi chú đỏ trang 3 GVHD; Leader Comment 10 & 11", "dod": "Hoàn thành train & eval (khuyến nghị đủ 5-Fold CV), có bảng phân tích nhóm 15 OAR nhỏ.", "week": "Tuần 8", "note": ""}, {"id": "5.8", "phase": "Phase 5", "priority": "P2-Backup/Bonus", "status": "Todo", "title": "Chạy Exp 6 — Single-Dataset Baselines (GVHD đánh dấu BACKUP)", "details": "Huấn luyện 3D nnU-Net riêng trên SegRap2023 (45 OAR) và riêng trên HaN-Seg (30 OAR) để làm mốc đối chứng khi còn thời gian & GPU sau khi xong Exp 0..5.", "evidence": "Ghi chú đỏ trang 3 GVHD: '(BACKUP)'", "dod": "Có bảng so sánh Single-Dataset vs Unified Proposed Model.", "week": "Tuần 8", "note": ""}, {"id": "5.9", "phase": "Phase 5", "priority": "P0-Bắt buộc", "status": "Todo", "title": "Phân tích Chuyên sâu, Kiểm định Thống kê & Trực quan hóa 2D/3D", "details": "Wilcoxon signed-rank test (p-value) Proposed vs Baselines trên toàn bộ OAR, Cha-Con, 15 OAR HIGH_RISK; phân tích Protocol Shift (SpinalCord, Chiasm, Esophagus); render 2D/3D Cross-dataset Inference (dự đoán nhãn HaN-Seg trên ảnh SegRap & ngược lại).", "evidence": "Dàn ý đánh giá & Chương 4 Luận văn", "dod": "Đủ bảng p-value, boxplot, hình 2D/3D độ phân giải cao sẵn sàng đưa vào Chương 4.", "week": "Tuần 9", "note": ""}, {"id": "5.10", "phase": "Phase 5", "priority": "P2-Backup/Bonus", "status": "Todo", "title": "Suy luận định tính trên 20 ca SegRap2023_Test_Set_20cases", "details": "Chạy inference mô hình tốt nhất trên 20 ca test ẩn để làm minh họa định tính tổng quát hóa (hoặc đóng gói .mha theo readme.txt.txt nếu còn gửi chấm tham khảo).", "evidence": "Data\\Main data\\SegRap2023_Test_Set_20cases\\readme.txt.txt", "dod": "Có hình minh họa qualitative trên tập ngoài 161 ca.", "week": "Tuần 9", "note": ""}, {"id": "6.1", "phase": "Phase 6", "priority": "P0-Bắt buộc", "status": "Todo", "title": "Viết Chương 1 (Mở đầu) & Chương 2 (Tổng quan và Cơ sở Lý thuyết)", "details": "Đặt vấn đề xạ trị Đầu-Cổ, bất đồng bộ nhãn ngang hàng & phân cấp, Related Work Matrix, FMA Ontology, SALT TreeSoftmax, Marginal & Exclusion Loss, kiến trúc 3D nnU-Net.", "evidence": "ROADMAP_DATN.md Phase 6.1", "dod": "Bản thảo sạch Chương 1-2 thống nhất ký hiệu toán học & thuật ngữ.", "week": "Tuần 10", "note": ""}, {"id": "6.2", "phase": "Phase 6", "priority": "P0-Bắt buộc", "status": "Todo", "title": "Viết Chương 3 (Phương pháp Đề xuất & Xử lý Dữ liệu)", "details": "Báo cáo QA Audit 162 ca (case_19, segrap_0056 Rigid, 6 ca lỗi cục bộ, 112 overlap), cây SALT v2 (77 nút, bảng Cha trước - Con sau), Marginal Loss Leaf-to-Root tránh phạt trùng, hiệu chuẩn FOV CE-CT & Small-OAR Sampling.", "evidence": "ROADMAP_DATN.md Phase 6.2", "dod": "Đủ sơ đồ kiến trúc, công thức toán học chuẩn, bảng ánh xạ truy nguyên 100%.", "week": "Tuần 10", "note": ""}, {"id": "6.3", "phase": "Phase 6", "priority": "P0-Bắt buộc", "status": "Todo", "title": "Viết Chương 4 (Thực nghiệm và Đánh giá Kết quả)", "details": "Thiết lập thực nghiệm, bảng Exp 0..5 (+Exp 6), phân tích Multi-Sigmoid vs SALT về voxel chồng chập & số cơ quan vi phạm giải phẫu, Clean-QA vs Raw Full-Set, 15 OAR HIGH_RISK, Protocol Shift, hình Cross-dataset 2D/3D, hạn chế MRI.", "evidence": "ROADMAP_DATN.md Phase 6.3", "dod": "Mọi nhận định trong Chương 4 đều có số liệu, p-value & hình minh họa chứng minh.", "week": "Tuần 11", "note": ""}, {"id": "6.4", "phase": "Phase 6", "priority": "P0-Bắt buộc", "status": "Todo", "title": "Viết Chương 5 (Kết luận), Chuẩn hóa Định dạng & Kiểm tra Đạo văn", "details": "Kết luận & hướng phát triển đa phương thức CT+MRI, chuẩn hóa format quyển ĐATN, mục lục hình/bảng tự động, tài liệu tham khảo IEEE/APA, check chính tả & đạo văn.", "evidence": "ROADMAP_DATN.md Phase 6.4", "dod": "File .docx & .pdf hoàn chỉnh sẵn sàng in nộp.", "week": "Tuần 11", "note": ""}, {"id": "6.5", "phase": "Phase 6", "priority": "P0-Bắt buộc", "status": "Todo", "title": "Đóng gói Mã nguồn & Tài liệu Tái lập (Reproducibility Package)", "details": "Dọn sạch src/, configs/, tests/, README.md hướng dẫn reproduce từng bước từ tiền xử lý đến eval & inference, lưu checkpoint weights tốt nhất.", "evidence": "Repository mã nguồn đồ án", "dod": "Người khác đọc README.md chạy lại được unit tests, eval và inference.", "week": "Tuần 11", "note": ""}, {"id": "6.6", "phase": "Phase 6", "priority": "P0-Bắt buộc", "status": "Todo", "title": "Thiết kế Slide Bảo vệ & Luyện tập Q&A Phản biện Hội đồng", "details": "Làm 15-20 slide trực quan (hình segrap_0056, cây SALT v2, Loss Leaf-to-Root, bảng Ablation + Multi-Sigmoid violation, hình 3D Cross-dataset) & tập trả lời trôi chảy 8 câu hỏi hội đồng trọng tâm.", "evidence": "Bộ Q&A 8 câu hỏi trọng tâm trong Roadmap", "dod": "Dry-run đúng thời lượng (10-15 phút) và trả lời tự tin toàn bộ Q&A.", "week": "Tuần 12", "note": ""}], "risks": [{"id": "R1", "level": "CAO", "title": "GPU local MX330 (2 GB VRAM) không đủ train 3D nnU-Net", "detail": "Kiểm tra máy hiện tại: NVIDIA GeForce MX330 (2048 MiB VRAM), Python 3.12.10 chưa cài torch/monai/nnunetv2.", "action": "Bắt buộc sử dụng Lab GPU Server hoặc Cloud GPU (>= 16–24 GB VRAM) cho Phase 3–5; máy local chỉ code/QA/viết báo cáo."}, {"id": "R2", "level": "KỸ THUẬT", "title": "Lỗi đường dẫn Unicode tiếng Việt trên Windows (SimpleITK)", "detail": "Thư mục có dấu ('ĐATN', 'Đề tài 11', 'case_19 (Loại)') gây lỗi C++ fopen của SimpleITK.", "action": "Đặt thư mục code & data train tại đường dẫn 100% ASCII (VD: D:\\DATN_Projects\\hn_oar_salt hoặc /workspace/hn_oar_salt), hoặc đọc qua nibabel/pynrrd."}, {"id": "R3", "level": "DỮ LIỆU", "title": "Chưa chốt 1 file Excel QA & bản ảnh segrap_0056 Rigid", "detail": "Đang tồn tại bản tạm v3/v4 của Excel QA và segrap_0056 cần xuất file CE-CT đã register 6-DOF (12.93mm).", "action": "Hoàn thành Task 1.6 và Task 1.7 ngay trong Tuần 1 trước khi đóng gói data lên GPU server."}], "gvhdNotes": [{"id": "G1", "page": "Trang 1", "note": "Khác FOV, ceCT là trung tâm, hiệu chuẩn chung 1 cấu hình FOV", "plan": "Dùng Full CE-CT làm đầu vào duy nhất; đồng bộ RAS, Target Voxel Spacing, Head-Neck Foreground Crop & HU Z-score chung cho 2 bộ.", "tasks": "1.4, 3.2", "status": "In Progress"}, {"id": "G2", "page": "Trang 2", "note": "Sử dụng Merged Background xử lý các cơ quan bỏ khuyết", "plan": "Marginal Loss gộp toàn bộ nhánh vắng mặt ở tập hiện tại vào Merged Background; tắt class_mask=0 cho OAR lỗi cục bộ.", "tasks": "3.3, 4.2", "status": "Todo"}, {"id": "G3", "page": "Trang 2", "note": "Lập bảng bao gồm tất cả các cơ quan trong 2 bộ dữ liệu (cặp cha trước, con sau)", "plan": "Xuất bảng tổng hợp toàn bộ OAR từ cây SALT v2 sắp xếp đúng thứ tự Cha -> Con kèm FMA ID & định nghĩa.", "tasks": "2.4", "status": "Todo"}, {"id": "G4", "page": "Trang 2", "note": "Check từng cơ quan để quy ước đặt tên định nghĩa; Cơ quan overlap (1 con có 2 cha), chồng lấp ít có hệ thống thì xác định mối quan hệ", "plan": "Tách TympanicCavity khỏi MiddleEar thành siblings (đảm bảo đơn cha); lập Overlap Matrix cho 112 cặp chồng lấn SegRap2023.", "tasks": "2.3, 2.5, 2.6", "status": "Todo"}, {"id": "G5", "page": "Trang 3", "note": "Tránh tính hàm phạt trùng, tính Loss chỉ xét dựa trên tình trạng nút lá rồi đi lên ROOT", "plan": "Thiết kế Marginal Loss + Reachability Matrix tính từ nút giám sát sâu nhất đi lên ROOT (1 voxel chỉ phạt 1 lần); kiểm chứng bằng Unit Test 3.", "tasks": "2.6, 4.2, 4.4", "status": "Todo"}, {"id": "G6", "page": "Trang 3", "note": "Baseline huấn luyện riêng lẻ 3D nnU-Net trên từng bộ dữ liệu là BACKUP", "plan": "Đưa Exp 6 (Single-Dataset Baselines) xuống mức [P2-Backup/Bonus], dồn GPU cho Exp 0..5.", "tasks": "5.8", "status": "Done"}, {"id": "G7", "page": "Trang 3", "note": "Làm Multi-Sigmoid và so sánh; Tập trung tăng cường OARs nhỏ; Đo % voxel từng cơ quan, voxel dự đoán sai-chồng chập, số cơ quan sai quan hệ giải phẫu", "plan": "Bổ sung Exp 1 (Multi-Sigmoid); dùng RandCropByLabelClassesd ưu tiên 15 OAR HIGH_RISK; cài Evaluation Suite đo 3 nhóm chỉ số giải phẫu.", "tasks": "4.3, 5.1, 5.3, 5.7", "status": "Todo"}], "leaderComments": [{"id": "C0", "topic": "Con số 52 OAR", "rule": "Không cộng trừ cơ học ra 52; đếm trên thực thể FMA truy nguyên được (59 thực thể FMA -> cây v2 dự kiến 77 nút).", "verify": "Task 2.1, 2.4", "status": "Done"}, {"id": "C1", "topic": "Tính mới (Novelty)", "rule": "Đóng góp là cơ chế thống nhất dùng FMA Ontology điều khiển cây nhãn + Marginal Loss + SALT; lập bảng Related Work Matrix & Ablation.", "verify": "Task 0.5, Phase 5", "status": "Todo"}, {"id": "C2", "topic": "Bắt đầu bằng CT đơn kênh", "rule": "Chốt Full CE-CT đơn kênh, chưa ghép MRI để cô lập bài toán bất đồng bộ nhãn.", "verify": "Task 1.4", "status": "Done"}, {"id": "C3", "topic": "Bệnh nhân không đủ 30 nhãn", "rule": "Tạo metadata trạng thái lớp trên từng ca (xử lý case_19 loại & 6 ca lỗi cục bộ), không mặc định đủ 30 mask.", "verify": "Task 1.3, 3.3", "status": "In Progress"}, {"id": "C4", "topic": "Esophagus vs Cervical esophagus", "rule": "Đã chứng minh thực nghiệm Esophagus_S (18mm) ⊂ Esophagus (121.5mm); vùng ngoài thực quản cổ là unknown/Marginalize.", "verify": "Task 1.2, 2.1", "status": "Done"}, {"id": "C5", "topic": "Phép hợp hai phần của mắt", "rule": "Xác minh Eye_L = Eye_AL ∪ Eye_PL theo giải phẫu & bao phủ dữ liệu, tách Lens bên trong Eye_A.", "verify": "Task 2.1, 2.2", "status": "Done"}, {"id": "C6", "topic": "Sigmoid & Masked Loss", "rule": "Chứng minh bằng Unit Test rằng lớp/voxel bị che (class_mask=0 / y=255) tạo gradient = 0.0.", "verify": "Task 4.4 (Test 2)", "status": "Todo"}, {"id": "C7", "topic": "Voxel thuộc nhiều lớp vô lý", "rule": "Phân biệt chồng lấn hợp lệ (Cha-Con) vs bất hợp lệ (Loại trừ); đo tỷ lệ vi phạm giải phẫu cùng DSC/NSD/HD95.", "verify": "Task 2.5, 5.1", "status": "Todo"}, {"id": "C8", "topic": "Xung đột gradient & Metadata", "rule": "Không khẳng định Masked Loss triệt tiêu 100% mọi xung đột gradient; xây dựng mask giám sát chính xác đến phạm vi không gian.", "verify": "Task 3.3, 4.4", "status": "Todo"}, {"id": "C9", "topic": "Chuẩn hóa Ablation Study", "rule": "Chạy cùng split, tiền xử lý, backbone & ngân sách; tách từng thành phần Marginal -> +FMA -> +SALT -> +Flip/Aug.", "verify": "Task 5.2 - 5.7", "status": "Todo"}, {"id": "C10", "topic": "Lật ảnh & Chống rò rỉ dữ liệu", "rule": "Chia split nghiêm ngặt theo Patient ID trước khi augment; 3D L-R flip phải hoán đổi nhãn L<->R.", "verify": "Task 1.5, 4.3", "status": "In Progress"}, {"id": "C11", "topic": "Thể tích đối xứng hai bên", "rule": "Giữ L-R flip + hoán đổi nhãn để augment, nhưng KHÔNG ép ràng buộc thể tích hai bên phải bằng nhau.", "verify": "Task 4.3", "status": "Done"}], "experiments": [{"id": "Exp 0", "name": "Naive Baseline (Flat Softmax + CE/Dice)", "priority": "P0-Bắt buộc", "fold": "Fold_0", "status": "Todo", "sr_dsc": "", "sr_nsd": "", "sr_hd95": "", "hs_dsc": "", "hs_nsd": "", "hs_hd95": "", "small_dsc": "", "overlap_pct": "", "hier_viol": "", "notes": "Định lượng mức sụp đổ do xung đột nhãn khi gộp ngây thơ"}, {"id": "Exp 1", "name": "Multi-Sigmoid Baseline (Masked BCE/Dice — GVHD)", "priority": "P0-Bắt buộc", "fold": "Fold_0", "status": "Todo", "sr_dsc": "", "sr_nsd": "", "sr_hd95": "", "hs_dsc": "", "hs_nsd": "", "hs_hd95": "", "small_dsc": "", "overlap_pct": "", "hier_viol": "", "notes": "Đối chứng trọng tâm: đo tỷ lệ voxel chồng chập & vi phạm Cha-Con"}, {"id": "Exp 2", "name": "Ablation 1: Flat Softmax + Marginal Loss nền", "priority": "P0-Bắt buộc", "fold": "Fold_0", "status": "Todo", "sr_dsc": "", "sr_nsd": "", "sr_hd95": "", "hs_dsc": "", "hs_nsd": "", "hs_hd95": "", "small_dsc": "", "overlap_pct": "", "hier_viol": "", "notes": "Chỉ xử lý khuyết nhãn ngang hàng (Merged Background), chưa có FMA"}, {"id": "Exp 3", "name": "Ablation 2: Exp 2 + FMA Ontology Cha-Con", "priority": "P0-Bắt buộc", "fold": "Fold_0", "status": "Todo", "sr_dsc": "", "sr_nsd": "", "sr_hd95": "", "hs_dsc": "", "hs_nsd": "", "hs_hd95": "", "small_dsc": "", "overlap_pct": "", "hier_viol": "", "notes": "Cô lập giá trị của FMA Cha-Con trên không gian phẳng"}, {"id": "Exp 4", "name": "Ablation 3: Proposed (SALT TreeSoftmax + Marginal Leaf-to-Root)", "priority": "P0-Bắt buộc", "fold": "5-Fold CV", "status": "Todo", "sr_dsc": "", "sr_nsd": "", "sr_hd95": "", "hs_dsc": "", "hs_nsd": "", "hs_hd95": "", "small_dsc": "", "overlap_pct": "", "hier_viol": "0.0% (đảm bảo toán học)", "notes": "Mô hình đề xuất cốt lõi; kiểm chứng 0% vi phạm phân cấp"}, {"id": "Exp 4b", "name": "Nhánh phụ: Exp 4 + Safe Exclusion Loss", "priority": "P1-Quan trọng", "fold": "Fold_0", "status": "Todo", "sr_dsc": "", "sr_nsd": "", "sr_hd95": "", "hs_dsc": "", "hs_nsd": "", "hs_hd95": "", "small_dsc": "", "overlap_pct": "", "hier_viol": "", "notes": "Chỉ áp Exclusion Set E_n sạch (loại Cha-Con, bao rộng, overlap hệ thống, y=255)"}, {"id": "Exp 5", "name": "Ablation 4: Exp 4 + Small-OAR Aug & L-R Flip Swap", "priority": "P0-Bắt buộc", "fold": "5-Fold CV", "status": "Todo", "sr_dsc": "", "sr_nsd": "", "sr_hd95": "", "hs_dsc": "", "hs_nsd": "", "hs_hd95": "", "small_dsc": "", "overlap_pct": "", "hier_viol": "0.0% (đảm bảo toán học)", "notes": "Đánh giá cải thiện trên 15 OAR HIGH_RISK & phép lật hoán nhãn"}, {"id": "Exp 6", "name": "BACKUP: Single-Dataset Baselines (SegRap riêng & HaN-Seg riêng)", "priority": "P2-Backup/Bonus", "fold": "Fold_0", "status": "Todo", "sr_dsc": "", "sr_nsd": "", "sr_hd95": "", "hs_dsc": "", "hs_nsd": "", "hs_hd95": "", "small_dsc": "", "overlap_pct": "", "hier_viol": "", "notes": "Theo GVHD là BACKUP — chạy sau khi hoàn tất Exp 0..5"}], "timeline": [{"week": 1, "label": "Tuần 1", "phase": "Phase 0 + 1", "tasks": "0.4, 0.5, 1.6, 1.7", "milestone": "Xong Rigid segrap_0056, chốt 1 Excel QA, cập nhật Đề cương + Related Work Matrix", "active": [1]}, {"week": 2, "label": "Tuần 2", "phase": "Phase 2", "tasks": "2.3, 2.4, 2.5, 2.6", "milestone": "Chốt SALT Tree v2 (77 nút), Bảng OAR Cha-Con, Overlap Matrix & pass kiểm định cây", "active": [2]}, {"week": 3, "label": "Tuần 3", "phase": "Phase 3", "tasks": "3.1, 3.2, 3.3, 3.4", "milestone": "Dựng GPU Server, tiền xử lý FOV CE-CT + Unified Label Map (y=255) + Visual QA", "active": [3]}, {"week": 4, "label": "Tuần 4", "phase": "Phase 4", "tasks": "4.1, 4.2, 4.3, 4.4", "milestone": "Code xong Backbone + 4 Loss Heads + Small-OAR Sampler; pass 4/4 Unit Tests", "active": [4]}, {"week": 5, "label": "Tuần 5", "phase": "Phase 5", "tasks": "5.1, 5.2, 5.3", "milestone": "Hoàn thành Eval Suite + Exp 0 (Naive) + Exp 1 (Multi-Sigmoid) trên Fold_0", "active": [5]}, {"week": 6, "label": "Tuần 6", "phase": "Phase 5", "tasks": "5.4, 5.5", "milestone": "Hoàn thành Exp 2 (Marginal nền) + Exp 3 (+FMA Ontology) trên Fold_0", "active": [6]}, {"week": 7, "label": "Tuần 7", "phase": "Phase 5", "tasks": "5.6", "milestone": "Hoàn thành Exp 4 (Proposed SALT + Marginal Leaf-to-Root) & khởi chạy 5-Fold CV", "active": [7]}, {"week": 8, "label": "Tuần 8", "phase": "Phase 5", "tasks": "5.7, 5.8", "milestone": "Hoàn thành Exp 5 (+Small-OAR Aug & Flip) 5-Fold CV (+ Exp 6 Backup nếu dư GPU)", "active": [8]}, {"week": 9, "label": "Tuần 9", "phase": "Phase 5", "tasks": "5.9, 5.10", "milestone": "Chạy Wilcoxon p-value, phân tích vi phạm giải phẫu, Protocol Shift & hình 2D/3D", "active": [9]}, {"week": 10, "label": "Tuần 10", "phase": "Phase 6", "tasks": "6.1, 6.2", "milestone": "Hoàn thiện bản thảo Chương 1, Chương 2 và Chương 3 luận văn", "active": [10]}, {"week": 11, "label": "Tuần 11", "phase": "Phase 6", "tasks": "6.3, 6.4, 6.5", "milestone": "Hoàn thiện Chương 4-5, check đạo văn/format & đóng gói Reproducibility repo", "active": [11]}, {"week": 12, "label": "Tuần 12", "phase": "Phase 6", "tasks": "6.6", "milestone": "Hoàn thiện 15-20 Slide, dry-run thuyết trình & luyện Q&A bảo vệ Hội đồng", "active": [12]}], "defenseQA": [{"id": "Q1", "q": "Tại sao không dùng Multi-Sigmoid + Masked BCE/Dice cho đơn giản mà phải xây cây SALT + Reachability Matrix?", "a": "Multi-Sigmoid coi các lớp độc lập nên tạo voxel chồng chập bất hợp lệ và vi phạm quan hệ bao chứa Cha-Con (chứng minh bằng Exp 1). SALT đảm bảo toán học P(con) <= P(cha) tại mọi voxel (0% vi phạm) mà không mất thông tin vùng phần dư (*_Other).", "status": "Todo"}, {"id": "Q2", "q": "Nếu Masked/Marginal Loss xử lý được nhãn thiếu thì đóng góp thực sự của FMA Ontology là gì?", "a": "Chứng minh qua Exp 2 vs Exp 3 vs Exp 4: Không có FMA Ontology thì chỉ xử lý được khuyết nhãn ngang hàng (Merged Background), vẫn xung đột/phạt nhầm ở các cặp khác độ chi tiết (Eye vs Eye_A/P vs Lens, Mandible vs Mandible_L/R, Esophagus vs Esophagus_S).", "status": "Todo"}, {"id": "Q3", "q": "Làm sao đảm bảo mô hình không tính phạt trùng ở cả cha và con, và không rò rỉ gradient cho nhãn thiếu?", "a": "Loss chỉ đánh giá ở nút sâu nhất có nhãn trên từng ca rồi tổng hợp xác suất từ lá đi lên ROOT qua Reachability Matrix; Unit Test 2 & 3 chứng minh grad == 0 tại class_mask=0 và voxel y=255, không cộng trùng loss.", "status": "Todo"}, {"id": "Q4", "q": "Tại sao lại tách TympanicCavity khỏi MiddleEar thành siblings dù FMA xếp là Cha-Con?", "a": "Audit thực tế 120 ca SegRap2023 cho thấy chỉ có 41.8%–50.9% TympanicCavity nằm trong MiddleEar (ca segrap_0028 chỉ 14.8%). Ép bao chứa cứng sẽ làm sai giải phẫu dữ liệu thật.", "status": "Todo"}, {"id": "Q5", "q": "Tại sao chọn toàn bộ ảnh CE-CT mà không dùng ncCT hay kết hợp T1-MRI của HaN-Seg?", "a": "Để cô lập bài toán bất đồng bộ hệ nhãn (theo góp ý Leader & GVHD), tránh nhiễu đồng thời từ khác biệt modality (MR-CT) và sai số đăng ký đa phương thức. SegRap2023 có CE-CT đã căn chỉnh với mask (riêng segrap_0056 lệch 12.93mm đã Rigid 6-DOF).", "status": "Todo"}, {"id": "Q6", "q": "Xử lý case_19 và 6 ca lỗi cục bộ thế nào để không bị coi là 'làm đẹp' tập test?", "a": "case_19 bị cụt FOV vật lý (thiếu cả file OpticChiasm) nên loại trước khi chia fold. 6 ca lỗi cục bộ giữ nguyên vào train/eval với class_mask=0/slice y=255 khi train, và chấm điểm song song cả Clean-QA Val lẫn Raw Full-Set Val (161 ca) trên GT gốc.", "status": "Todo"}, {"id": "Q7", "q": "Hiện tượng lệch SpinalCord (Z-span 156mm vs 213mm) xử lý thế nào?", "a": "Cây nhãn & Marginal Loss hợp nhất định nghĩa nhãn, không tự xóa được khác biệt quy ước chiều dài Z-FOV giữa 2 bệnh viện; do đó khi đánh giá chấm tách riêng từng tập và phân tích rõ Protocol Shift ở Chương 4.", "status": "Todo"}, {"id": "Q8", "q": "Nếu y=255 bỏ qua các vùng chồng lấn hệ thống lớn (Larynx ∩ PharynxConst 40.9%), mô hình dự đoán vùng đó ra sao?", "a": "Mô hình học từ bối cảnh giải phẫu xung quanh mà không bị ép bởi tín hiệu phạt mâu thuẫn tại ranh giới; có thể đối chiếu thêm biến thể Priority Rule khi đánh giá trên GT gốc.", "status": "Todo"}], "progressLog": [{"date": "2026-10 -> 2026-12", "by": "Nguyễn Huy Mạnh", "content": "Nghiên cứu tài liệu 4 nhóm, làm 8 báo cáo tuần, viết đề cương, nhận góp ý Leader & GVHD", "result": "Hoàn thành nền tảng lý thuyết & đề cương sơ bộ"}, {"date": "2026-12-17 -> 2026-12-24", "by": "Nguyễn Huy Mạnh", "content": "QA Audit toàn diện 162 ca / 6,659 mask, tạo FMA mapping, SALT Tree v1, Stratified 5-Fold CV", "result": "Chốt CE-CT, phát hiện case_19, segrap_0056, 6 ca lỗi cục bộ & 112 cặp overlap"}, {"date": "2027-01-01", "by": "Assistant + User", "content": "Kiểm kê workspace & máy local, lập ROADMAP_DATN.md + ROADMAP_DATN.xlsx + ROADMAP_DATN.html", "result": "Đạt 10/42 tasks (23.8%); phát hiện máy local MX330 2GB -> cần GPU Server"}]};
+    const STORAGE_KEY = "datn11_roadmap_v1";
+
+    function deepClone(obj) { return JSON.parse(JSON.stringify(obj)); }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return deepClone(INITIAL_DATA);
+        const parsed = JSON.parse(raw);
+        // Merge safely so schema updates keep initial items
+        const base = deepClone(INITIAL_DATA);
+        if (Array.isArray(parsed.tasks)) {
+          const map = new Map(parsed.tasks.map(t => [t.id, t]));
+          base.tasks = base.tasks.map(t => map.has(t.id) ? { ...t, status: map.get(t.id).status, note: map.get(t.id).note || "" } : t);
+        }
+        if (Array.isArray(parsed.gvhdNotes)) {
+          const map = new Map(parsed.gvhdNotes.map(g => [g.id, g]));
+          base.gvhdNotes = base.gvhdNotes.map(g => map.has(g.id) ? { ...g, status: map.get(g.id).status } : g);
+        }
+        if (Array.isArray(parsed.leaderComments)) {
+          const map = new Map(parsed.leaderComments.map(c => [c.id, c]));
+          base.leaderComments = base.leaderComments.map(c => map.has(c.id) ? { ...c, status: map.get(c.id).status } : c);
+        }
+        if (Array.isArray(parsed.experiments)) {
+          const map = new Map(parsed.experiments.map(e => [e.id, e]));
+          base.experiments = base.experiments.map(e => map.has(e.id) ? { ...e, ...map.get(e.id) } : e);
+        }
+        if (Array.isArray(parsed.defenseQA)) {
+          const map = new Map(parsed.defenseQA.map(q => [q.id, q]));
+          base.defenseQA = base.defenseQA.map(q => map.has(q.id) ? { ...q, status: map.get(q.id).status } : q);
+        }
+        if (Array.isArray(parsed.progressLog)) base.progressLog = parsed.progressLog;
+        return base;
+      } catch (e) {
+        return deepClone(INITIAL_DATA);
+      }
+    }
+
+    let state = loadState();
+    let collapsedPhases = {};
+
+    function saveState(msg = "Đã tự động lưu tiến độ!") {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        showToast(msg);
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+    }
+
+    function esc(s) {
+      return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + tabId).classList.add("active");
+      if (btn) btn.classList.add("active");
+    }
+
+    function jumpToPhase(phaseId) {
+      document.getElementById("phaseFilter").value = phaseId;
+      collapsedPhases[phaseId] = false;
+      const btn = document.querySelector('.tab-btn[data-tab="checklist"]');
+      switchTab("checklist", btn);
+      renderChecklist();
+    }
+
+    function renderDashboard() {
+      const total = state.tasks.length;
+      const done = state.tasks.filter(t => t.status === "Done").length;
+      const prog = state.tasks.filter(t => t.status === "In Progress").length;
+      const p0Left = state.tasks.filter(t => t.priority === "P0-Bắt buộc" && t.status !== "Done" && t.status !== "Skipped").length;
+      const pct = total ? ((done / total) * 100).toFixed(1) : "0.0";
+
+      document.getElementById("kpiGrid").innerHTML = `
+        <div class="kpi-card"><div class="kpi-label">Tổng đầu việc</div><div class="kpi-value">${total}</div><div class="kpi-sub">7 Phases đồ án</div></div>
+        <div class="kpi-card"><div class="kpi-label">Đã hoàn thành</div><div class="kpi-value" style="color:var(--done)">${done}</div><div class="kpi-sub">Đã đạt DoD</div></div>
+        <div class="kpi-card"><div class="kpi-label">Đang thực hiện</div><div class="kpi-value" style="color:var(--prog)">${prog}</div><div class="kpi-sub">In Progress</div></div>
+        <div class="kpi-card"><div class="kpi-label">Việc P0 còn lại</div><div class="kpi-value" style="color:var(--p0)">${p0Left}</div><div class="kpi-sub">Bắt buộc bảo vệ</div></div>
+        <div class="kpi-card"><div class="kpi-label">Tiến độ tổng thể</div><div class="kpi-value" style="color:var(--teal)">${pct}%</div><div class="kpi-sub">${done}/${total} tasks</div></div>
+      `;
+      document.getElementById("overallBadge").textContent = `${done}/${total} (${pct}%)`;
+      document.getElementById("workspacePath").textContent = state.meta.workspace;
+
+      document.getElementById("phaseProgressList").innerHTML = state.phases.map(p => {
+        const pt = state.tasks.filter(t => t.phase === p.id);
+        const pd = pt.filter(t => t.status === "Done").length;
+        const pp = pt.length ? ((pd / pt.length) * 100).toFixed(1) : "0.0";
+        return `
+          <div class="phase-row" onclick="jumpToPhase('${p.id}')">
+            <div class="phase-row-top">
+              <span class="phase-name">${esc(p.name)}</span>
+              <span class="phase-stats">${pd}/${pt.length} (${pp}%)</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${pp}%"></div></div>
+            <div class="phase-blocker"><b>Next:</b> ${esc(p.blocker)}</div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("riskList").innerHTML = state.risks.map(r => `
+        <div class="risk-item ${r.level === 'CAO' ? '' : 'med'}">
+          <div class="risk-head"><span>[${esc(r.id)}] ${esc(r.title)}</span><span>${esc(r.level)}</span></div>
+          <div class="risk-body">${esc(r.detail)}<br/><b>Xử lý:</b> ${esc(r.action)}</div>
+        </div>
+      `).join("");
+
+      const th = `<tr><th>Tuần</th><th>Giai đoạn</th><th>Task IDs</th><th>Mục tiêu đầu ra (Milestone)</th>${Array.from({length:12}, (_,i)=>`<th class="gantt-cell">W${i+1}</th>`).join("")}</tr>`;
+      const rows = state.timeline.map(tm => `
+        <tr>
+          <td style="white-space:nowrap;font-weight:700">${esc(tm.label)}</td>
+          <td style="white-space:nowrap">${esc(tm.phase)}</td>
+          <td style="white-space:nowrap">${esc(tm.tasks)}</td>
+          <td>${esc(tm.milestone)}</td>
+          ${Array.from({length:12}, (_,i) => tm.active.includes(i+1) ? `<td class="gantt-cell gantt-on">■</td>` : `<td class="gantt-cell gantt-off">·</td>`).join("")}
+        </tr>
+      `).join("");
+      document.getElementById("timelineTable").innerHTML = th + rows;
+    }
+
+    function statusClass(s) {
+      return "status-" + String(s ?? "Todo").replace(/\s+/g, "-");
+    }
+
+    function priorityClass(p) {
+      if (p.startsWith("P0")) return "badge-p0";
+      if (p.startsWith("P1")) return "badge-p1";
+      return "badge-p2";
+    }
+
+    function togglePhaseCollapse(phaseId) {
+      collapsedPhases[phaseId] = !collapsedPhases[phaseId];
+      renderChecklist();
+    }
+
+    function toggleAllPhases(collapse) {
+      state.phases.forEach(p => { collapsedPhases[p.id] = collapse; });
+      renderChecklist();
+    }
+
+    function toggleTaskCheck(taskId, checked) {
+      const t = state.tasks.find(x => x.id === taskId);
+      if (!t) return;
+      t.status = checked ? "Done" : "Todo";
+      saveState();
+      renderAll();
+    }
+
+    function changeTaskStatus(taskId, val) {
+      const t = state.tasks.find(x => x.id === taskId);
+      if (!t) return;
+      t.status = val;
+      saveState();
+      renderAll();
+    }
+
+    function updateTaskNote(taskId, val) {
+      const t = state.tasks.find(x => x.id === taskId);
+      if (!t) return;
+      t.note = val;
+      saveState("Đã lưu ghi chú!");
+    }
+
+    function renderChecklist() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const pf = document.getElementById("phaseFilter").value;
+      const prf = document.getElementById("priorityFilter").value;
+      const sf = document.getElementById("statusFilter").value;
+
+      const html = state.phases.map(p => {
+        if (pf !== "ALL" && p.id !== pf) return "";
+        const phaseTasks = state.tasks.filter(t => t.phase === p.id);
+        const filtered = phaseTasks.filter(t => {
+          if (prf !== "ALL" && t.priority !== prf) return false;
+          if (sf !== "ALL" && t.status !== sf) return false;
+          if (q) {
+            const hay = `${t.id} ${t.title} ${t.details} ${t.evidence} ${t.dod} ${t.note}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+        if (!filtered.length) return "";
+
+        const doneCount = phaseTasks.filter(t => t.status === "Done").length;
+        const isCollapsed = !!collapsedPhases[p.id];
+        return `
+          <div class="phase-group ${isCollapsed ? 'collapsed' : ''}">
+            <div class="phase-header" onclick="togglePhaseCollapse('${p.id}')">
+              <span class="phase-header-title">${isCollapsed ? '▸' : '▾'} ${esc(p.name)}</span>
+              <span class="phase-header-meta">
+                <span>${doneCount}/${phaseTasks.length} Done</span>
+              </span>
+            </div>
+            <div class="task-list">
+              ${filtered.map(t => `
+                <div class="task-item ${t.status === 'Done' ? 'is-done' : ''}">
+                  <div class="task-top">
+                    <input type="checkbox" class="task-check" ${t.status === 'Done' ? 'checked' : ''} onchange="toggleTaskCheck('${t.id}', this.checked)" />
+                    <div class="task-main">
+                      <div class="task-title-row">
+                        <span class="task-id">${esc(t.id)}</span>
+                        <span class="task-title">${esc(t.title)}</span>
+                        <span class="badge ${priorityClass(t.priority)}">${esc(t.priority)}</span>
+                        <span class="badge badge-week">${esc(t.week)}</span>
+                      </div>
+                      <div class="task-details">
+                        <div><b>Chi tiết:</b> ${esc(t.details)}</div>
+                        <div><b>Bằng chứng / File:</b> <code>${esc(t.evidence)}</code></div>
+                        <div><b>DoD:</b> ${esc(t.dod)}</div>
+                        <input type="text" class="note-input" placeholder="Ghi chú cá nhân cho task ${esc(t.id)}..." value="${esc(t.note)}" onchange="updateTaskNote('${t.id}', this.value)" />
+                      </div>
+                    </div>
+                    <div class="task-controls">
+                      <select class="status-select ${statusClass(t.status)}" onchange="changeTaskStatus('${t.id}', this.value)">
+                        ${["Todo", "In Progress", "Done", "Skipped"].map(st => `<option value="${st}" ${t.status===st?'selected':''}>${st}</option>`).join("")}
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("checklistContainer").innerHTML = html || `<div class="card">Không có đầu việc nào khớp bộ lọc hiện tại.</div>`;
+    }
+
+    function changeSubStatus(listKey, id, val) {
+      const item = state[listKey].find(x => x.id === id);
+      if (!item) return;
+      item.status = val;
+      saveState();
+      renderGVHD();
+      renderDefense();
+    }
+
+    function renderGVHD() {
+      const gHead = `<tr><th>Mã</th><th>Vị trí</th><th>Ghi chú đỏ GVHD</th><th>Kế hoạch hiện thực hóa</th><th>Tasks</th><th>Trạng thái</th></tr>`;
+      const gRows = state.gvhdNotes.map(g => `
+        <tr>
+          <td style="font-weight:700">${esc(g.id)}</td>
+          <td style="white-space:nowrap">${esc(g.page)}</td>
+          <td><b>${esc(g.note)}</b></td>
+          <td>${esc(g.plan)}</td>
+          <td style="white-space:nowrap">${esc(g.tasks)}</td>
+          <td>
+            <select class="status-select ${statusClass(g.status)}" onchange="changeSubStatus('gvhdNotes','${g.id}',this.value)">
+              ${["Todo", "In Progress", "Done"].map(st => `<option value="${st}" ${g.status===st?'selected':''}>${st}</option>`).join("")}
+            </select>
+          </td>
+        </tr>
+      `).join("");
+      document.getElementById("gvhdTable").innerHTML = gHead + gRows;
+
+      const lHead = `<tr><th>Mã</th><th>Chủ đề</th><th>Nguyên tắc &amp; Yêu cầu</th><th>Task đối chiếu</th><th>Trạng thái</th></tr>`;
+      const lRows = state.leaderComments.map(c => `
+        <tr>
+          <td style="font-weight:700">${esc(c.id)}</td>
+          <td><b>${esc(c.topic)}</b></td>
+          <td>${esc(c.rule)}</td>
+          <td style="white-space:nowrap">${esc(c.verify)}</td>
+          <td>
+            <select class="status-select ${statusClass(c.status)}" onchange="changeSubStatus('leaderComments','${c.id}',this.value)">
+              ${["Todo", "In Progress", "Done"].map(st => `<option value="${st}" ${c.status===st?'selected':''}>${st}</option>`).join("")}
+            </select>
+          </td>
+        </tr>
+      `).join("");
+      document.getElementById("leaderTable").innerHTML = lHead + lRows;
+    }
+
+    function updateExp(id, field, val) {
+      const ex = state.experiments.find(x => x.id === id);
+      if (!ex) return;
+      ex[field] = val;
+      saveState("Đã cập nhật kết quả thực nghiệm!");
+      if (field === "status") renderExperiments();
+    }
+
+    function renderExperiments() {
+      const head = `<tr>
+        <th>Exp</th><th>Tên mô hình</th><th>Priority</th><th>Fold</th><th>Status</th>
+        <th>SR DSC(%)</th><th>SR NSD(%)</th><th>SR HD95</th>
+        <th>HS DSC(%)</th><th>HS NSD(%)</th><th>HS HD95</th>
+        <th>15 Small(%)</th><th>Overlap(%)</th><th>Hier Viol(%)</th><th>Ghi chú</th>
+      </tr>`;
+      const rows = state.experiments.map(e => `
+        <tr>
+          <td style="font-weight:700;white-space:nowrap">${esc(e.id)}</td>
+          <td><b>${esc(e.name)}</b></td>
+          <td><span class="badge ${priorityClass(e.priority)}">${esc(e.priority)}</span></td>
+          <td style="white-space:nowrap">${esc(e.fold)}</td>
+          <td>
+            <select class="status-select ${statusClass(e.status)}" onchange="updateExp('${e.id}','status',this.value)">
+              ${["Todo", "In Progress", "Done", "Skipped"].map(st => `<option value="${st}" ${e.status===st?'selected':''}>${st}</option>`).join("")}
+            </select>
+          </td>
+          ${["sr_dsc","sr_nsd","sr_hd95","hs_dsc","hs_nsd","hs_hd95","small_dsc","overlap_pct","hier_viol"].map(f =>
+            `<td><input class="exp-input" value="${esc(e[f])}" placeholder="--" onchange="updateExp('${e.id}','${f}',this.value)" /></td>`
+          ).join("")}
+          <td><input class="exp-note" value="${esc(e.notes)}" onchange="updateExp('${e.id}','notes',this.value)" /></td>
+        </tr>
+      `).join("");
+      document.getElementById("expTable").innerHTML = head + rows;
+    }
+
+    function renderDefense() {
+      document.getElementById("qaContainer").innerHTML = state.defenseQA.map(q => `
+        <div class="qa-card">
+          <div class="qa-q">
+            <span><span class="task-id">${esc(q.id)}</span> ${esc(q.q)}</span>
+            <select class="status-select ${statusClass(q.status)}" onclick="event.stopPropagation()" onchange="changeSubStatus('defenseQA','${q.id}',this.value)">
+              ${["Todo", "In Progress", "Done"].map(st => `<option value="${st}" ${q.status===st?'selected':''}>${st}</option>`).join("")}
+            </select>
+          </div>
+          <div class="qa-a">${esc(q.a)}</div>
+        </div>
+      `).join("");
+
+      const lHead = `<tr><th>Ngày</th><th>Người cập nhật</th><th>Nội dung đã hoàn thành</th><th>Kết quả &amp; Ghi chú</th></tr>`;
+      const lRows = state.progressLog.map(l => `
+        <tr>
+          <td style="white-space:nowrap;font-weight:600">${esc(l.date)}</td>
+          <td style="white-space:nowrap">${esc(l.by)}</td>
+          <td>${esc(l.content)}</td>
+          <td>${esc(l.result)}</td>
+        </tr>
+      `).join("");
+      document.getElementById("logTable").innerHTML = lHead + lRows;
+    }
+
+    function addLogEntry() {
+      const date = document.getElementById("logDate").value.trim() || new Date().toISOString().slice(0, 10);
+      const content = document.getElementById("logContent").value.trim();
+      const result = document.getElementById("logResult").value.trim();
+      if (!content) { alert("Vui lòng nhập nội dung công việc!"); return; }
+      state.progressLog.unshift({ date, by: state.meta.author, content, result });
+      document.getElementById("logDate").value = "";
+      document.getElementById("logContent").value = "";
+      document.getElementById("logResult").value = "";
+      saveState("Đã thêm dòng nhật ký!");
+      renderDefense();
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `roadmap_datn11_backup_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+    }
+
+    function importJSON(ev) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const obj = JSON.parse(reader.result);
+          if (!Array.isArray(obj.tasks)) throw new Error("Invalid");
+          state = obj;
+          saveState("Đã khôi phục dữ liệu từ JSON!");
+          renderAll();
+        } catch (e) {
+          alert("File JSON không hợp lệ!");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function exportCSV() {
+      const header = ["ID", "Phase", "Priority", "Status", "Title", "Week", "Note"];
+      const lines = [header.join(",")].concat(state.tasks.map(t =>
+        [t.id, t.phase, t.priority, t.status, t.title, t.week, t.note]
+          .map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")
+      ));
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `roadmap_datn11_checklist_${new Date().toISOString().slice(0,10)}.csv`;
+      a.click();
+    }
+
+    function resetState() {
+      if (!confirm("Đặt lại toàn bộ tiến độ, điểm thực nghiệm và ghi chú về trạng thái ban đầu?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      state = deepClone(INITIAL_DATA);
+      renderAll();
+      showToast("Đã reset về trạng thái gốc!");
+    }
+
+    function renderAll() {
+      renderDashboard();
+      renderChecklist();
+      renderGVHD();
+      renderExperiments();
+      renderDefense();
+    }
+
+    // Populate phase filter once
+    (function init() {
+      const pf = document.getElementById("phaseFilter");
+      state.phases.forEach(p => {
+        const opt = document.createElement("option");
+        opt.value = p.id;
+        opt.textContent = p.short;
+        pf.appendChild(opt);
+      });
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
